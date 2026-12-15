@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WearWell Studio | Fashion for Every You</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <span>Free Shipping &amp; Complimentary Gift on All Prepaid Orders </span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="#home" onclick="closeProductView(); closeMobileMenu();">
+                <img src="images/logo.png" alt="WearWell Studio" class="brand-logo">
+            </a>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#bestsellers" onclick="closeProductView(); closeMobileMenu();">SHOP</a>
+            <a href="#kurtis" onclick="closeProductView(); closeMobileMenu();">WOMEN</a>
+            <a href="#men-fashion" onclick="closeProductView(); closeMobileMenu();">MEN</a>
+            <a href="javascript:void(0)" onclick="openTrackModal(); closeMobileMenu();">TRACK ORDER</a>
+            <a href="#about" onclick="closeProductView(); closeMobileMenu();">ABOUT</a>
+            <a href="#contact" onclick="closeProductView(); closeMobileMenu();">CONTACT</a>
+        </nav>
+
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass" onclick="toggleSearch()" title="Search"></i>
+            <span class="divider">|</span>
+            <div class="cart-icon" onclick="openCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">(0)</span>
+            </div>
+            <i class="fa-solid fa-bars menu-icon" onclick="toggleMobileMenu()"></i>
+        </div>
+    </header>
+
+    <!-- Active Search Bar -->
+    <div class="search-bar-container" id="searchBar">
+        <input type="text" id="searchInput" placeholder="Search for Kurtis, Co-ord sets, Men fashion..." onkeyup="searchProducts()">
+        <button onclick="toggleSearch()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Full-Screen Scrollable Product Detail Page -->
+    <div class="pdp-overlay" id="productDetailView">
+        <div class="pdp-container">
+            <div class="pdp-top-bar">
+                <button class="back-btn" onclick="closeProductView()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Store
+                </button>
+                <span id="pdpCategoryLabel" class="pdp-cat-label">COLLECTION</span>
+            </div>
+
+            <!-- 1. Scrollable / Swipeable Multi-Image Gallery -->
+            <div class="pdp-gallery-wrap">
+                <div class="pdp-gallery" id="pdpGallery"></div>
+                <p class="swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe left/right to view more angles</p>
+            </div>
+
+            <!-- 2. Product Details & Rating -->
+            <div class="pdp-info-section">
+                <span class="tag" id="pdpTag">New</span>
+                <h1 id="pdpTitle">Product Name</h1>
+                <div class="pdp-price-row">
+                    <span class="pdp-price" id="pdpPrice">₹0</span>
+                    <span class="rating" id="pdpRating">★★★★★ (4.8)</span>
+                </div>
+                <p class="pdp-desc" id="pdpDesc">Product details...</p>
+
+                <div class="rate-box">
+                    <p>Rate this product:</p>
+                    <div class="star-input" id="starInput">
+                        <span onclick="submitRating(1)">★</span>
+                        <span onclick="submitRating(2)">★</span>
+                        <span onclick="submitRating(3)">★</span>
+                        <span onclick="submitRating(4)">★</span>
+                        <span onclick="submitRating(5)">★</span>
+                    </div>
+                    <small id="ratingMsg"></small>
+                </div>
+            </div>
+
+            <!-- 3. Size Selection & Cart / Buy Now -->
+            <div class="pdp-size-section">
+                <h3>Select Size</h3>
+                <div class="size-buttons" id="pdpSizes"></div>
+
+                <div class="pdp-action-buttons">
+                    <button class="add-cart-btn pdp-btn" id="pdpAddCart">
+                        <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                    </button>
+                    <button class="buy-now-btn pdp-btn" id="pdpBuyNow">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. More Products Below -->
+            <div class="pdp-more-section">
+                <div class="section-header">
+                    <span class="subtitle">CONTINUE BROWSING</span>
+                    <h2>More Products You May Like</h2>
+                </div>
+                <div class="product-grid" id="pdpMoreProducts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Storefront -->
+    <div id="mainStorefront">
+        <section class="hero" id="home" style="background-image: url('images/hero-banner.png');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="subtitle">WEAR BETTER. LIVE BRIGHTER.</span>
+                <div class="sub-line"></div>
+                <h1>Fashion for<br>Every You</h1>
+                <p>Discover premium styles for both Women &amp; Men — where comfort meets timeless fashion.</p>
+                <a href="#bestsellers" class="btn-hero">EXPLORE COLLECTION &rarr;</a>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="section-header">
+                <span class="subtitle">SHOP BY CATEGORY</span>
+                <h2>Find Your Perfect Style</h2>
+            </div>
+
+            <div class="category-grid">
+                <a href="#coord-sets" class="category-card">
+                    <div class="cat-img-box"><img src="images/coord-set.png" alt="Co-ord Sets"></div>
+                    <h3>Co-ord Sets</h3>
+                </a>
+                <a href="#crop-tops" class="category-card">
+                    <div class="cat-img-box"><img src="images/crop-top.png" alt="Crop Tops"></div>
+                    <h3>Crop Tops</h3>
+                </a>
+                <a href="#bags" class="category-card">
+                    <div class="cat-img-box"><img src="images/bags.png" alt="Bags"></div>
+                    <h3>Bags</h3>
+                </a>
+                <a href="#bottoms" class="category-card">
+                    <div class="cat-img-box"><img src="images/bottoms.png" alt="Bottoms"></div>
+                    <h3>Bottoms</h3>
+                </a>
+                <a href="#kurtis" class="category-card">
+                    <div class="cat-img-box"><img src="images/kurtis.png" alt="Kurtis"></div>
+                    <h3>Kurtis</h3>
+                </a>
+                <a href="#men-fashion" class="category-card">
+                    <div class="cat-img-box"><img src="images/men-fashion.png" alt="Men Fashion"></div>
+                    <h3>Men Fashion</h3>
+                </a>
+            </div>
+        </section>
+
+        <section class="category-section" id="search-results-section" style="display: none;">
+            <div class="section-header">
+                <span class="subtitle">SEARCH RESULTS</span>
+                <h2>Matching Products</h2>
+            </div>
+            <div class="product-grid" id="grid-search"></div>
+        </section>
+
+        <section class="bestsellers" id="bestsellers">
+            <div class="bestsellers-header">
+                <div>
+                    <span class="subtitle">BESTSELLERS</span>
+                    <h2>WearWell Bestsellers</h2>
+                    <p>Curated Favorites with Free Gift &amp; Free Shipping on Prepaid Orders</p>
+                </div>
+            </div>
+            <div class="product-grid" id="grid-bestsellers">
+                <p>Loading products from store...</p>
+            </div>
+        </section>
+
+        <section class="category-section" id="coord-sets">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Co-ord Sets</h2></div>
+            <div class="product-grid" id="grid-coord-sets"></div>
+        </section>
+
+        <section class="category-section alt-bg" id="crop-tops">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Crop Tops</h2></div>
+            <div class="product-grid" id="grid-crop-tops"></div>
+        </section>
+
+        <section class="category-section" id="bags">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Bags</h2></div>
+            <div class="product-grid" id="grid-bags"></div>
+        </section>
+
+        <section class="category-section alt-bg" id="bottoms">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Bottoms</h2></div>
+            <div class="product-grid" id="grid-bottoms"></div>
+        </section>
+
+        <section class="category-section" id="kurtis">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Kurtis</h2></div>
+            <div class="product-grid" id="grid-kurtis"></div>
+        </section>
+
+        <section class="category-section alt-bg" id="men-fashion">
+            <div class="section-header"><span class="subtitle">COLLECTION</span><h2>Men Fashion</h2></div>
+            <div class="product-grid" id="grid-men-fashion"></div>
+        </section>
+    </div>
+
+    <!-- Why Choose WearWell Studio (Dark Green Banner + Stats) -->
+    <section class="why-choose-section" id="why-choose">
+        <div class="why-choose-inner">
+            <div class="why-choose-text">
+                <span class="why-eyebrow">WHY CHOOSE WEARWELL STUDIO</span>
+                <h2>Rooted in Quality &amp; Comfort<br>Why Choose WearWell Studio</h2>
+                <p>We craft versatile, comfortable styles for everyday wear — combining clean design, reliable quality, and complimentary gifts on prepaid orders.</p>
+
+                <div class="why-features-grid">
+                    <div class="why-feature-item">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Breathable Fabrics</span>
+                    </div>
+                    <div class="why-feature-item">
+                        <i class="fa-solid fa-wand-sparkles"></i>
+                        <span>Curated Styles</span>
+                    </div>
+                    <div class="why-feature-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Free Prepaid Shipping</span>
+                    </div>
+                    <div class="why-feature-item">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Direct Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-choose-image">
+                <img src="why-choose.jpg" alt="WearWell Studio Style">
+            </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="stats-strip">
+            <div class="stat-item">
+                <h3>10K+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Trendy Styles</p>
+            </div>
+            <div class="stat-item">
+                <h3>Pan-India</h3>
+                <p>Fast Delivery</p>
+            </div>
+            <div class="stat-item">
+                <h3>4.9/5</h3>
+                <p>Customer Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews / Testimonials -->
+    <section class="testimonials-section" id="reviews">
+        <div class="section-header">
+            <span class="subtitle">CUSTOMER LOVE</span>
+            <h2>Loved by Our Shoppers</h2>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"Really happy with the fabric quality and fit. Order tracking was super easy and delivery came right on time."</p>
+                <span>— Anjali M.</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Loved the complimentary gift and clean packaging. The co-ord set looks just like the photos."</p>
+                <span>— Sneha R.</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Great everyday pieces at fair prices. Smooth shopping experience from selection to checkout."</p>
+                <span>— Rohan K.</span>
+            </div>
+        </div>
+
+        <!-- Community / Updates Bar -->
+        <div class="community-bar">
+            <div class="community-left">
+                <div class="community-icon"><i class="fa-regular fa-envelope"></i></div>
+                <div>
+                    <h4>Join the WearWell Studio Community</h4>
+                    <p>Get early access to new drops, restocks, and exclusive offers.</p>
+                </div>
+            </div>
+            <form class="community-form" onsubmit="subscribeUpdates(event)">
+                <input type="email" id="communityEmail" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe &rarr;</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About & Contact Section -->
+    <footer class="footer-section" id="contact">
+        <div class="footer-grid" id="about">
+            <div>
+                <h3>WearWell Studio</h3>
+                <p>Where comfort meets timeless fashion. Crafted for everyday elegance for both Women &amp; Men.</p>
+                <p style="margin-top: 10px;"><strong>Owner / Legal Name:</strong> Joshwa Manjaly Shaju</p>
+            </div>
+            <div>
+                <h4>Quick Links &amp; Policies</h4>
+                <ul>
+                    <li><a href="#bestsellers" onclick="closeProductView(); closeMobileMenu();">Bestsellers</a></li>
+                    <li><a href="#kurtis" onclick="closeProductView(); closeMobileMenu();">Women's Collection</a></li>
+                    <li><a href="#men-fashion" onclick="closeProductView(); closeMobileMenu();">Men's Collection</a></li>
+                    <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy'); closeMobileMenu();">Privacy Policy</a></li>
+                    <li><a href="javascript:void(0)" onclick="openPolicyModal('terms'); closeMobileMenu();">Terms &amp; Conditions</a></li>
+                    <li><a href="javascript:void(0)" onclick="openPolicyModal('refund'); closeMobileMenu();">Refund &amp; Return Policy</a></li>
+                    <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping'); closeMobileMenu();">Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-user"></i> Joshwa Manjaly Shaju</p>
+                <p><i class="fa-solid fa-envelope"></i> <a href="mailto:msjoshwa@gmail.com">msjoshwa@gmail.com</a></p>
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:+917902949051">+91 79029 49051</a></p>
+                <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/917902949051" target="_blank">Chat on WhatsApp</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WearWell Studio (Operated by Joshwa Manjaly Shaju). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Policy Info Modal -->
+    <div class="modal" id="policyModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePolicyModal()">&times;</span>
+            <h2 id="policyTitle" style="margin-bottom: 12px; color: var(--green-dark);">Policy</h2>
+            <p id="policyText" style="font-size: 14px; line-height: 1.7; color: var(--text-muted);"></p>
+        </div>
+    </div>
+
+    <!-- Cart & Order Checkout Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal-box">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h2>Your Shopping Bag </h2>
+            <div id="cartItemsList" class="cart-list"></div>
+            <h3 id="cartTotal" class="cart-total">Total: ₹0</h3>
+
+            <form id="orderForm" onsubmit="placeOrder(event)" class="checkout-form">
+                <h4>Delivery Details</h4>
+                <input type="text" id="custName" placeholder="Full Name" required>
+                <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number" required>
+                <textarea id="custAddress" placeholder="Full Delivery Address with Pincode" rows="3" required></textarea>
+                <button type="submit" class="buy-now-btn" id="submitOrderBtn">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal (Shows Order ID to Customer) -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-btn" onclick="closeOrderSuccess()">&times;</span>
+            <div style="font-size: 42px; margin-bottom: 10px;"></div>
+            <h2 style="color: var(--green-dark); margin-bottom: 8px;">Order Placed Successfully!</h2>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">
+                Thank you for shopping with WearWell Studio. Save your Order ID to track your delivery:
+            </p>
+            <div class="order-id-box">
+                <span id="generatedOrderId">WW-00000</span>
+                <button onclick="copyOrderId()" class="copy-btn">Copy ID</button>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">
+                Status: <strong>Order Placed</strong> • We will contact you soon!
+            </p>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div class="modal" id="trackOrderModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeTrackModal()">&times;</span>
+            <h2 style="color: var(--green-dark); margin-bottom: 8px;">Track Your Order </h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">
+                Enter your Order ID (e.g., WW-12345) to check live status.
+            </p>
+            <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+                <input type="text" id="trackOrderInput" placeholder="Enter Order ID (e.g., WW-48291)" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; text-transform: uppercase;">
+                <button onclick="trackOrderStatus()" class="add-cart-btn" style="padding: 10px 18px;">Track</button>
+            </div>
+
+            <div id="trackResultArea"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
